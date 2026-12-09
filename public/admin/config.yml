@@ -6,8 +6,8 @@ backend:
   name: github
   repo: FaresKi/fareski.github.io
   branch: main
-  # Auth Worker (sveltia-cms-auth on Cloudflare). Until this is set, sign in with a GitHub token.
-  # base_url: https://sveltia-cms-auth.<your-subdomain>.workers.dev
+  # Auth Worker (sveltia-cms-auth on Cloudflare) + GitHub App "Sveltia CMS Auth for fareski".
+  base_url: https://sveltia-cms-auth.kissoumfares.workers.dev
 
 site_url: https://fareski.github.io
 display_url: https://fareski.github.io
