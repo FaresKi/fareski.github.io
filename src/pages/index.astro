@@ -6,18 +6,16 @@ import { getPosts } from "@/lib/posts";
 import { experience } from "@/data/experience";
 import { groupByCompany, yearRange } from "@/lib/experience";
 import { projects } from "@/data/projects";
+import { bioParagraphs } from "@/data/profile";
 
 const posts = (await getPosts()).slice(0, 5);
 const groups = groupByCompany(experience);
 ---
 
 <Base>
-  <p class="text-lg leading-[1.55] text-pretty sm:text-xl sm:leading-[1.5]">
-    I'm Fares, an AI platform engineer. For the past three years at AXA I built the
-    infrastructure that takes AI use cases from prototype to production: workflow orchestration,
-    knowledge-graph pipelines, and LLM tracing and cost tracking. I start a new role in
-    January 2027. This is where I write about the work.
-  </p>
+  <div class="space-y-5 text-lg leading-[1.55] text-pretty sm:text-xl sm:leading-[1.5]">
+    {bioParagraphs.map((p) => <p>{p}</p>)}
+  </div>
 
   <section class="mt-20">
     <h2 class="mb-4 font-semibold">Writing</h2>

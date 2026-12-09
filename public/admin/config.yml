@@ -61,6 +61,15 @@ collections:
   - name: profile
     label: Profile
     files:
+      - name: bio
+        label: Bio
+        file: /src/data/profile.json
+        fields:
+          - label: Bio
+            name: bio
+            widget: text
+            hint: Shown at the top of the home page. Plain text; leave a blank line to start a new paragraph.
+
       - name: experience
         label: Experience & education
         file: /src/data/experience.json
