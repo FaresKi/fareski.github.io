@@ -11,11 +11,14 @@ export type Role = {
   stack: string[];
   highlights: string[];
   note?: string;
+  /** Path under public/, e.g. "/logos/axa.svg". Omit to show the initial. */
+  logo?: string;
 };
 
 export const experience: Role[] = [
   {
     company: "AXA Group Operations",
+    logo: "/logos/axa.svg",
     role: "Senior AI Platform Engineer",
     team: "Group Data & AI (formerly GETD)",
     kind: "Full-time",
@@ -34,6 +37,7 @@ export const experience: Role[] = [
   },
   {
     company: "AXA Group Operations",
+    logo: "/logos/axa.svg",
     role: "Software Data Engineer",
     team: "Group Security, Global Graduate Program",
     kind: "Permanent",
@@ -50,6 +54,7 @@ export const experience: Role[] = [
   },
   {
     company: "AXA Group Operations",
+    logo: "/logos/axa.svg",
     role: "DevOps / Backend Software Engineer",
     team: "Group Emerging Tech & Data, Global Graduate Program",
     kind: "Permanent",
@@ -66,6 +71,7 @@ export const experience: Role[] = [
   },
   {
     company: "Devoteam",
+    logo: "/logos/devoteam.jpg",
     role: "ServiceNow ITOM Consultant / Developer",
     kind: "Apprenticeship",
     location: "Levallois-Perret, FR",
@@ -81,6 +87,7 @@ export const experience: Role[] = [
   },
   {
     company: "Coty",
+    logo: "/logos/coty.svg",
     role: "IT Technician",
     kind: "Internship",
     location: "Paris, FR",
@@ -96,12 +103,14 @@ export const experience: Role[] = [
 export const education = [
   {
     school: "EFREI Paris",
+    logo: "/logos/efrei.svg",
     degree: "MEng, Computer Software Engineering (apprenticeship with Devoteam)",
     start: "2018",
     end: "2021",
   },
   {
     school: "Polytech Paris-Saclay",
+    logo: "/logos/polytech.svg",
     degree: "Associate's degree, General Engineering",
     start: "2016",
     end: "2018",

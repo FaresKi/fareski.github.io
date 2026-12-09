@@ -1,6 +1,7 @@
 ---
 import Base from "@/layouts/Base.astro";
 import PostRow from "@/components/PostRow.astro";
+import Logo from "@/components/Logo.astro";
 import { getPosts } from "@/lib/posts";
 import { experience } from "@/data/experience";
 import { projects } from "@/data/projects";
@@ -34,13 +35,14 @@ const year = (d: string) => (d === "Present" ? "now" : d.split(" ").at(-1));
     <ul>
       {
         experience.map((r) => (
-          <li class="flex items-baseline justify-between gap-6 py-2.5">
-            <span>
+          <li class="flex items-center gap-3 py-2">
+            <Logo name={r.company} src={r.logo} size="sm" />
+            <span class="flex-1">
               {r.role}
               <span class="text-muted">, {r.company}</span>
             </span>
             <span class="num shrink-0 text-sm text-muted">
-              {year(r.start)}–{year(r.end)}
+              {year(r.start) === year(r.end) ? year(r.start) : `${year(r.start)}–${year(r.end)}`}
             </span>
           </li>
         ))
