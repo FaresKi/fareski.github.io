@@ -1,0 +1,65 @@
+---
+import Base from "@/layouts/Base.astro";
+import PostRow from "@/components/PostRow.astro";
+import { getPosts } from "@/lib/posts";
+import { experience } from "@/data/experience";
+import { projects } from "@/data/projects";
+
+const posts = (await getPosts()).slice(0, 5);
+const year = (d: string) => (d === "Present" ? "now" : d.split(" ").at(-1));
+---
+
+<Base>
+  <p class="text-lg leading-[1.55] text-pretty sm:text-xl sm:leading-[1.5]">
+    I'm Fares, an AI platform engineer. For the past three years at AXA I built the
+    infrastructure that takes AI use cases from prototype to production: workflow orchestration,
+    knowledge-graph pipelines, and LLM tracing and cost tracking. I start a new role in
+    January 2027. This is where I write about the work.
+  </p>
+
+  <section class="mt-20">
+    <h2 class="mb-4 font-semibold">Writing</h2>
+    {
+      posts.length ? (
+        <ul>{posts.map((post) => <PostRow post={post} />)}</ul>
+      ) : (
+        <p class="text-muted">Nothing published yet.</p>
+      )
+    }
+    <p class="mt-4"><a href="/blog" class="text-muted transition-colors hover:text-ink">All posts</a></p>
+  </section>
+
+  <section class="mt-16">
+    <h2 class="mb-4 font-semibold">Experience</h2>
+    <ul>
+      {
+        experience.map((r) => (
+          <li class="flex items-baseline justify-between gap-6 py-2.5">
+            <span>
+              {r.role}
+              <span class="text-muted">, {r.company}</span>
+            </span>
+            <span class="num shrink-0 text-sm text-muted">
+              {year(r.start)}–{year(r.end)}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="mt-4"><a href="/experience" class="text-muted transition-colors hover:text-ink">Full experience</a></p>
+  </section>
+
+  <section class="mt-16">
+    <h2 class="mb-4 font-semibold">Projects</h2>
+    <ul class="space-y-5">
+      {
+        projects.map((p) => (
+          <li>
+            <a href={p.href} class="quiet-link">{p.title}</a>
+            <p class="mt-1 text-muted">{p.description}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>

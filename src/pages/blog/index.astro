@@ -1,0 +1,37 @@
+---
+import Base from "@/layouts/Base.astro";
+import PageHeader from "@/components/PageHeader.astro";
+import PostRow from "@/components/PostRow.astro";
+import { getPosts, tagSlug } from "@/lib/posts";
+
+const posts = await getPosts();
+const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
+const byYear = Map.groupBy(posts, (p) => p.data.pubDate.getUTCFullYear());
+---
+
+<Base title="Writing" description="Notes on backend engineering, LLM systems, and building things.">
+  <PageHeader title="Writing" lede="Notes on backend engineering and LLM systems in production." />
+
+  {
+    [...byYear].map(([year, list]) => (
+      <section class="mb-12">
+        <h2 class="num mb-2 text-sm text-muted">{year}</h2>
+        <ul>{list.map((post) => <PostRow post={post} showDescription />)}</ul>
+      </section>
+    ))
+  }
+
+  {
+    tags.length > 0 && (
+      <p class="mt-16 text-sm text-muted">
+        Browse by topic:{" "}
+        {tags.map((t, i) => (
+          <>
+            <a href={`/tags/${tagSlug(t)}`} class="underline decoration-rule underline-offset-4 hover:text-ink">{t}</a>
+            {i < tags.length - 1 && ", "}
+          </>
+        ))}
+      </p>
+    )
+  }
+</Base>
