@@ -14,7 +14,7 @@ const groups = groupByCompany(experience);
 
 <Base>
   <div class="space-y-5 text-lg leading-[1.55] text-pretty sm:text-xl sm:leading-[1.5]">
-    {bioParagraphs.map((p) => <p>{p}</p>)}
+    {bioParagraphs.map((lines) => <p>{lines.map((line, i) => <>{i > 0 && <br />}{line}</>)}</p>)}
   </div>
 
   <section class="mt-20">
