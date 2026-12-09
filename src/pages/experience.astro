@@ -3,36 +3,63 @@ import Base from "@/layouts/Base.astro";
 import PageHeader from "@/components/PageHeader.astro";
 import Logo from "@/components/Logo.astro";
 import { experience, education } from "@/data/experience";
+import { groupByCompany, formatDuration, monthsBetween } from "@/lib/experience";
+
+const groups = groupByCompany(experience);
 ---
 
 <Base title="Experience" description="Where I've worked and what I did there.">
   <PageHeader title="Experience" />
 
-  <ol class="space-y-14">
+  <ol class="space-y-16">
     {
-      experience.map((r) => (
-        <li class="grid grid-cols-[2.25rem_1fr] gap-x-4">
-          <Logo name={r.company} src={r.logo} />
-          <div>
-          <div class="flex flex-wrap items-baseline justify-between gap-x-6">
-            <h2 class="font-semibold">{r.role}</h2>
-            <p class="num text-sm text-muted">
-              {r.start} – {r.end}
-            </p>
+      groups.map((g) => (
+        <li>
+          <div class="flex items-center gap-4">
+            <Logo name={g.company} src={g.logo} />
+            <div class="flex flex-1 flex-wrap items-baseline justify-between gap-x-6">
+              <h2 class="font-semibold">{g.company}</h2>
+              <p class="num text-sm text-muted">
+                {g.roles.length > 1 ? `${g.roles.length} roles, ` : ""}
+                {formatDuration(g.months)}
+              </p>
+            </div>
           </div>
-          <p class="text-muted">
-            {r.company}
-            {r.team && <span>, {r.team}</span>}
-          </p>
-          <p class="text-sm text-muted">
-            {r.location}
-            {!["Full-time", "Permanent"].includes(r.kind) && <span>, {r.kind.toLowerCase()}</span>}
-          </p>
-          <ul class="mt-4 list-disc space-y-2 pl-5 marker:text-muted">
-            {r.highlights.map((h) => <li>{h}</li>)}
-          </ul>
-          {r.stack.length > 0 && <p class="mt-4 text-sm text-muted">{r.stack.join(", ")}</p>}
-          </div>
+
+          {/* Roles newest first; the line joins them to show progression within the company. */}
+          <ol class="mt-6">
+            {g.roles.map((r, i) => {
+              const isLast = i === g.roles.length - 1;
+              return (
+                <li class:list={["grid grid-cols-[2.25rem_1fr] gap-x-4", !isLast && "pb-10"]}>
+                  <div class="relative flex justify-center" aria-hidden="true">
+                    <span
+                      class:list={[
+                        "mt-[0.55rem] size-2 rounded-full ring-4 ring-paper",
+                        i === 0 ? "bg-ink" : "bg-muted",
+                      ]}
+                    />
+                    {!isLast && <span class="absolute top-[1.35rem] -bottom-[0.35rem] w-px bg-rule" />}
+                  </div>
+                  <div>
+                    <h3 class="font-semibold">{r.role}</h3>
+                    <p class="num text-sm text-muted">
+                      {r.start} – {r.end}, {formatDuration(monthsBetween(r.start, r.end))}
+                    </p>
+                    <p class="mt-1 text-sm text-muted">
+                      {[r.team, r.location, !["Full-time", "Permanent"].includes(r.kind) && r.kind.toLowerCase()]
+                        .filter(Boolean)
+                        .join(", ")}
+                    </p>
+                    <ul class="mt-4 list-disc space-y-2 pl-5 marker:text-muted">
+                      {r.highlights.map((h) => <li>{h}</li>)}
+                    </ul>
+                    {r.stack.length > 0 && <p class="mt-4 text-sm text-muted">{r.stack.join(", ")}</p>}
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
         </li>
       ))
     }

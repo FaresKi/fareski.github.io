@@ -4,10 +4,11 @@ import PostRow from "@/components/PostRow.astro";
 import Logo from "@/components/Logo.astro";
 import { getPosts } from "@/lib/posts";
 import { experience } from "@/data/experience";
+import { groupByCompany, yearRange } from "@/lib/experience";
 import { projects } from "@/data/projects";
 
 const posts = (await getPosts()).slice(0, 5);
-const year = (d: string) => (d === "Present" ? "now" : d.split(" ").at(-1));
+const groups = groupByCompany(experience);
 ---
 
 <Base>
@@ -32,18 +33,26 @@ const year = (d: string) => (d === "Present" ? "now" : d.split(" ").at(-1));
 
   <section class="mt-16">
     <h2 class="mb-4 font-semibold">Experience</h2>
-    <ul>
+    <ul class="space-y-5">
       {
-        experience.map((r) => (
-          <li class="flex items-center gap-3 py-2">
-            <Logo name={r.company} src={r.logo} size="sm" />
-            <span class="flex-1">
-              {r.role}
-              <span class="text-muted">, {r.company}</span>
-            </span>
-            <span class="num shrink-0 text-sm text-muted">
-              {year(r.start) === year(r.end) ? year(r.start) : `${year(r.start)}–${year(r.end)}`}
-            </span>
+        groups.map((g) => (
+          <li>
+            <div class="flex items-center gap-3">
+              <Logo name={g.company} src={g.logo} size="sm" />
+              <span class="flex-1 font-medium">{g.company}</span>
+              <span class="num shrink-0 text-sm text-muted">{yearRange(g.start, g.end)}</span>
+            </div>
+            {/* Line runs down from the logo's centre; text aligns with the company name. */}
+            <ol class="mt-1.5 ml-3 space-y-1 border-l border-rule pl-[23px]">
+              {g.roles.map((r, i) => (
+                <li class="flex items-baseline justify-between gap-6">
+                  <span class:list={[i === 0 ? "text-ink" : "text-muted"]}>{r.role}</span>
+                  {g.roles.length > 1 && (
+                    <span class="num shrink-0 text-sm text-muted">{yearRange(r.start, r.end)}</span>
+                  )}
+                </li>
+              ))}
+            </ol>
           </li>
         ))
       }
