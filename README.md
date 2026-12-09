@@ -38,6 +38,12 @@ Images upload to `public/images/blog/`.
 Sign-in goes through the `sveltia-cms-auth` Cloudflare Worker (set as `backend.base_url`).
 Locally, choose "Work with Local Repository" at http://localhost:4321/admin/ — no sign-in needed.
 
+## Comments
+
+[Giscus](https://giscus.app) shows a GitHub Discussions thread under each post (category "Announcements";
+readers sign in with GitHub). Moderate from the repo's Discussions tab. Turn comments off per post with
+`comments: false` (or the CMS toggle). Allowed embedding origins are listed in `giscus.json`.
+
 ## Edit profile content
 
 | What | Where |
