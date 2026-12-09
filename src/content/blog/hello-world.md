@@ -5,8 +5,6 @@ pubDate: 2026-12-09
 tags: ["meta", "astro"]
 ---
 
-{/* PLACEHOLDER: rewrite this in your own voice before publishing. */}
-
 For a while this site was a terminal emulator in the browser. You typed `help`, it typed back. It was fun to build, but search engines couldn't read it and there was nowhere to write.
 
 So I rebuilt it as a blog.

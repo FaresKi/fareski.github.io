@@ -29,6 +29,15 @@ draft: true   # visible in dev only
 
 Files starting with `_` are ignored.
 
+## Write from the browser (CMS)
+
+[Sveltia CMS](https://sveltiacms.app) runs at `/admin` (config in `public/admin/config.yml`).
+Sign in with GitHub; publishing commits the post to `main`, which redeploys the site.
+Images upload to `public/images/blog/`.
+
+Sign-in goes through the `sveltia-cms-auth` Cloudflare Worker (set as `backend.base_url`).
+Locally, choose "Work with Local Repository" at http://localhost:4321/admin/ — no sign-in needed.
+
 ## Edit profile content
 
 | What | Where |

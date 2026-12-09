@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+# Sveltia CMS: https://sveltiacms.app/docs
+# Publishing commits to main, which triggers the GitHub Pages deploy.
+
+backend:
+  name: github
+  repo: FaresKi/fareski.github.io
+  branch: main
+  # Auth Worker (sveltia-cms-auth on Cloudflare). Until this is set, sign in with a GitHub token.
+  # base_url: https://sveltia-cms-auth.<your-subdomain>.workers.dev
+
+site_url: https://fareski.github.io
+display_url: https://fareski.github.io
+
+media_folder: /public/images/blog
+public_folder: /images/blog
+
+collections:
+  - name: blog
+    label: Posts
+    label_singular: Post
+    folder: /src/content/blog
+    extension: md
+    format: yaml-frontmatter
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}}"
+    fields:
+      - label: Title
+        name: title
+        widget: string
+      - label: Description
+        name: description
+        widget: string
+        hint: One sentence, used in post lists, RSS and search results.
+      - label: Publish date
+        name: pubDate
+        widget: datetime
+        type: date
+        picker_utc: true
+        default: "{{now}}"
+      - label: Updated date
+        name: updatedDate
+        widget: datetime
+        type: date
+        picker_utc: true
+        required: false
+      - label: Tags
+        name: tags
+        widget: list
+        required: false
+      - label: Draft
+        name: draft
+        widget: boolean
+        default: false
+        hint: Drafts are saved to the repo but left out of the published site.
+      - label: Body
+        name: body
+        widget: markdown
