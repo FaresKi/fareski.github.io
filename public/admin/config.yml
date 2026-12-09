@@ -57,3 +57,80 @@ collections:
       - label: Body
         name: body
         widget: markdown
+
+  - name: profile
+    label: Profile
+    files:
+      - name: experience
+        label: Experience & education
+        file: /src/data/experience.json
+        fields:
+          - label: Roles
+            name: roles
+            widget: list
+            hint: Newest first. Consecutive roles at the same company are grouped under one logo on the site.
+            summary: "{{role}}, {{company}} ({{start}} – {{end}})"
+            collapsed: true
+            add_to_top: true
+            fields:
+              - { label: Company, name: company, widget: string }
+              - label: Logo
+                name: logo
+                widget: image
+                required: false
+                media_folder: /public/logos
+                public_folder: /logos
+                hint: Square images look best. Leave empty to show the company's initial.
+              - { label: Role, name: role, widget: string }
+              - { label: Team, name: team, widget: string, required: false }
+              - label: Employment type
+                name: kind
+                widget: select
+                options: [Full-time, Permanent, Part-time, Freelance, Apprenticeship, Internship]
+                default: Full-time
+              - { label: Location, name: location, widget: string }
+              - label: Start
+                name: start
+                widget: string
+                pattern: ['^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4}$', 'Use "Mon YYYY", e.g. "Oct 2023".']
+              - label: End
+                name: end
+                widget: string
+                default: Present
+                pattern: ['^(Present|(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4})$', 'Use "Mon YYYY" or "Present".']
+              - label: Highlights
+                name: highlights
+                widget: list
+                field: { label: Highlight, name: highlight, widget: text }
+              - { label: Stack, name: stack, widget: list, required: false, hint: "Technologies, one per item." }
+          - label: Education
+            name: education
+            widget: list
+            summary: "{{degree}}, {{school}}"
+            collapsed: true
+            fields:
+              - { label: School, name: school, widget: string }
+              - label: Logo
+                name: logo
+                widget: image
+                required: false
+                media_folder: /public/logos
+                public_folder: /logos
+              - { label: Degree, name: degree, widget: string }
+              - { label: Start year, name: start, widget: string }
+              - { label: End year, name: end, widget: string }
+
+      - name: projects
+        label: Projects
+        file: /src/data/projects.json
+        fields:
+          - label: Projects
+            name: projects
+            widget: list
+            summary: "{{title}}"
+            collapsed: true
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Description, name: description, widget: text }
+              - { label: Link, name: href, widget: string, hint: Full URL to the repo or site. }
+              - { label: Stack, name: stack, widget: list, required: false }

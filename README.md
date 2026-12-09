@@ -43,8 +43,8 @@ Locally, choose "Work with Local Repository" at http://localhost:4321/admin/ —
 | What | Where |
 | --- | --- |
 | Name, tagline, socials, nav | `src/data/site.ts` |
-| Experience & education | `src/data/experience.ts` |
-| Projects | `src/data/projects.ts` |
+| Experience & education | `src/data/experience.json` (or CMS → Profile) |
+| Projects | `src/data/projects.json` (or CMS → Profile) |
 | Colors, fonts, motion | `src/styles/global.css` (`@theme`) |
 
 ## Deploy
