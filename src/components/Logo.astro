@@ -1,0 +1,29 @@
+---
+// Small square org mark. Falls back to the name's initial when no file exists yet.
+interface Props {
+  name: string;
+  src?: string;
+  size?: "sm" | "md";
+}
+const { name, src, size = "md" } = Astro.props;
+const box = size === "sm" ? "size-6" : "size-9";
+---
+
+<span
+  class:list={[
+    box,
+    "grid shrink-0 place-items-center overflow-hidden rounded-md ring-1 ring-rule",
+    src ? "bg-white" : "bg-code",
+  ]}
+  aria-hidden="true"
+>
+  {
+    src ? (
+      <img src={src} alt="" class="size-full object-contain p-[3px]" loading="lazy" decoding="async" />
+    ) : (
+      <span class:list={["font-medium text-muted", size === "sm" ? "text-xs" : "text-sm"]}>
+        {name.charAt(0)}
+      </span>
+    )
+  }
+</span>

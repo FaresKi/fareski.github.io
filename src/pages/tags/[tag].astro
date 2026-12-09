@@ -1,0 +1,27 @@
+---
+import Base from "@/layouts/Base.astro";
+import PageHeader from "@/components/PageHeader.astro";
+import PostRow from "@/components/PostRow.astro";
+import { getPosts, tagSlug, type Post } from "@/lib/posts";
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const tags = [...new Set(posts.flatMap((p) => p.data.tags))];
+  return tags.map((tag) => ({
+    params: { tag: tagSlug(tag) },
+    props: { tag, posts: posts.filter((p) => p.data.tags.includes(tag)) },
+  }));
+}
+
+interface Props {
+  tag: string;
+  posts: Post[];
+}
+const { tag, posts } = Astro.props;
+---
+
+<Base title={`Posts about ${tag}`} description={`Posts about ${tag}.`}>
+  <PageHeader title={`Posts about ${tag}`} />
+  <ul>{posts.map((post) => <PostRow post={post} showDescription />)}</ul>
+  <p class="mt-10"><a href="/blog" class="text-muted transition-colors hover:text-ink">All posts</a></p>
+</Base>

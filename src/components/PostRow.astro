@@ -1,0 +1,21 @@
+---
+import { formatDate, type Post } from "@/lib/posts";
+
+interface Props {
+  post: Post;
+  showDescription?: boolean;
+}
+const { post, showDescription = false } = Astro.props;
+---
+
+<li class="py-2.5">
+  <div class="flex items-baseline justify-between gap-6">
+    <a href={`/blog/${post.id}`} class="quiet-link" transition:name={`title-${post.id}`}>
+      {post.data.title}
+    </a>
+    <time datetime={post.data.pubDate.toISOString()} class="num shrink-0 text-sm text-muted">
+      {formatDate(post.data.pubDate)}
+    </time>
+  </div>
+  {showDescription && <p class="mt-1 text-muted">{post.data.description}</p>}
+</li>
