@@ -1,6 +1,7 @@
 ---
 import { render } from "astro:content";
 import Base from "@/layouts/Base.astro";
+import Comments from "@/components/Comments.astro";
 import { getPosts, formatDate, readingTime, tagSlug, type Post } from "@/lib/posts";
 
 export async function getStaticPaths() {
@@ -58,6 +59,8 @@ const { tags } = post.data;
       )
     }
   </article>
+
+  {post.data.comments && !post.data.draft && <Comments term={`blog/${post.id}`} />}
 
   {
     (older || newer) && (

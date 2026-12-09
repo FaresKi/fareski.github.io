@@ -14,6 +14,7 @@ const blog = defineCollection({
     updatedDate: z.preprocess(emptyToUndefined, z.coerce.date().optional()),
     tags: z.preprocess((v) => (v == null || v === "" ? [] : v), z.array(z.string())),
     draft: z.boolean().default(false),
+    comments: z.boolean().default(true),
   }),
 });
 

@@ -54,6 +54,11 @@ collections:
         widget: boolean
         default: false
         hint: Drafts are saved to the repo but left out of the published site.
+      - label: Comments
+        name: comments
+        widget: boolean
+        default: true
+        hint: Show the comment section (GitHub Discussions via Giscus) under this post.
       - label: Body
         name: body
         widget: markdown
