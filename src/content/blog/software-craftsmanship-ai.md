@@ -30,6 +30,8 @@ What made or break the delivery of the platform for a company/client, was our de
 
 Engineering comes from old French *engigneor*, designer of war machines. As tragic and heavy the original meaning might have, it showed a still relevant reality - engineers were knee deep with generals, soldiers, and decision-makers. User experience was at the heart of their design, maintainability, extensibility...etc. They designed devices that were made to outlast attacks, assaults and damages.
 
+![An illustration of an eruptor, a proto-cannon, from the 14th-century Ming dynasty book Huolongjing](https://commons.wikimedia.org/wiki/Special:FilePath/Ming_Dynasty_eruptor_proto-cannon.jpg 'An illustration of an "eruptor," a proto-cannon, from the 14th-century Ming dynasty book Huolongjing. The cannon was capable of firing proto-shells, cast-iron bombs filled with gunpowder.')
+
 For a very long time, software engineers weren't invited to business-specific discussions because positions were created to handle this. At the scale of the history of engineering, it's fairly recent, as past inventors & engineers were natural polymaths (Da Vinci was an expert in human anatomy, physics & paintings!), but since we became specialized in our respective professions, it became required.
 
 Knowledge was historically linked to time, experience & environment:
