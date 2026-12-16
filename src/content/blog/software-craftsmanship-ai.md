@@ -28,9 +28,9 @@ What made or break the delivery of the platform for a company/client, was our de
 
 ## How is that related to AI & today's problems
 
-Engineering comes from old French *engigneor*, designer of war machines. As tragic and heavy the original meaning might have, it showed a still relevant reality - engineers were knee deep with generals, soldiers, and decision-makers. User experience was at the heart of their design, maintainability, extensibility...etc. They designed devices that were made to outlast attacks, assaults and damages.
+Engineering comes from old French _engigneor_, designer of war machines. As tragic and heavy the original meaning might have, it showed a still relevant reality - engineers were knee deep with generals, soldiers, and decision-makers. User experience was at the heart of their design, maintainability, extensibility...etc. They designed devices that were made to outlast attacks, assaults and damages.
 
-![An illustration of an eruptor, a proto-cannon, from the 14th-century Ming dynasty book Huolongjing](https://commons.wikimedia.org/wiki/Special:FilePath/Ming_Dynasty_eruptor_proto-cannon.jpg 'An illustration of an "eruptor," a proto-cannon, from the 14th-century Ming dynasty book Huolongjing. The cannon was capable of firing proto-shells, cast-iron bombs filled with gunpowder.')
+![An illustration of an eruptor, a proto-cannon, from the 14th-century Ming dynasty book Huolongjing](https://commons.wikimedia.org/wiki/Special:FilePath/Ming_Dynasty_eruptor_proto-cannon.jpg "An illustration of an \"eruptor,\" a proto-cannon, from the 14th-century Ming dynasty book Huolongjing. The cannon was capable of firing proto-shells, cast-iron bombs filled with gunpowder.")
 
 For a very long time, software engineers weren't invited to business-specific discussions because positions were created to handle this. At the scale of the history of engineering, it's fairly recent, as past inventors & engineers were natural polymaths (Da Vinci was an expert in human anatomy, physics & paintings!), but since we became specialized in our respective professions, it became required.
 
@@ -48,9 +48,15 @@ Since 2023, LLMs are no longer the single input layer for interacting. We've inv
 
 But we considered that the evolution from model to agent wasn't sufficient. Harnesses extended those capabilities with even more information:
 
-- MCPs: new reliable sources of real-time data for agents to use and handle in relevant problems
-- Skills: New defined capabilities in layman terms - you don't need to be an engineer to tell your agent to behave in a certain way or proceed with specific tasks. You just need to define your skillset to it.
+- MCPs/Tools: new reliable sources of real-time data for agents to use and handle in relevant problems, and more specifically integrations to domain-specific apps & software.
+- Skills: New defined capabilities in layman terms - you don't need to be an engineer to tell your agent to behave in a certain way or proceed with specific tasks. You just need to describe your skillset to it.
 
 On the other side, prominent software coding architectures have always made sure to design systems that separated business/domain logic from technical implementation, making sure that engineers realize where the real value lands - in translating functional and business requirements into a language that a transistor ends up executing, regardless of where it runs.
 
-Domain driven systems, or hexagonal architectures make sure to create boundaries, between those 2 spaces, and essentially acts
+Domain driven systems, or hexagonal architectures make sure to create boundaries, between those 2 spaces (technical & business/functional), and essentially acts as a mechanism that allows agents to act in different places:
+
+- Technical optimizations: DBs, I/Os, caching...etc -related changes and modifications shouldn't and won't affect business rules
+- Maintain business rules: any changes to business rules won't and shouldn't affect any underlying technical implementations.
+
+![My experience with Domain-Driven Design part 1: naming - Janmeppe.com 👋](/images/blog/2023-06-02-17-48-15.png)
+![Medium](/images/blog/1NfFzI7Z-E3ypn8ahESbDzw.png)
