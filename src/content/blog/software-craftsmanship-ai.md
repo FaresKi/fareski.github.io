@@ -70,4 +70,4 @@ So where does that leave us engineers? Right where we started. Skills and MCPs m
 
 That translation is the craft. Deciding where the business rules end & the technical details begin, what an agent can change freely and what it can't, is the same job the architects & engineers were doing on ServiceNow projects, and the same one the old _engigneors_ did next to their generals. Agents can write more and more of the code on either side of that line. Drawing the line, and keeping it where it belongs, is still ours.
 
-The point of this article was to highlight the value of intelligent code architecture, harness configuration and of course agentic coding to produce the most maintainable and extensible code possible. Providing your agents with as accurate context possible, whether technical (via your software structure) or domain (via MCPs, tickets, skills, and overall conversations) is the key to driving upwards the quality of your code.
+Give your agents the most accurate context you can - technical through your architecture, domain through MCPs, tickets, skills & conversations - and the quality of your code will follow.
