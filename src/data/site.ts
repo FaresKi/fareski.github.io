@@ -2,7 +2,7 @@ export const SITE = {
   name: "Fares Kissoum",
   title: "Fares Kissoum",
   description:
-    "Fares Kissoum is an AI platform engineer. Writing on AI infrastructure, LLM systems in production, and backend engineering.",
+    "Fares Kissoum is an AI platform engineer in Boston, working on AI for architecture, engineering and construction. Writing on engineering and AI.",
 };
 
 // Add more (X, Bluesky…) here; they appear in the footer and the search dialog.
