@@ -1,6 +1,6 @@
 ---
 title: Software craftsmanship & AI
-description: How AI still & will always require human-driven software craftsmanship
+description: How AI still requires human-driven software craftsmanship
 pubDate: 2026-12-12
 updatedDate: ''
 tags:
@@ -58,7 +58,16 @@ Domain driven systems, or hexagonal architectures make sure to create boundaries
 - Technical optimizations: DBs, I/Os, caching...etc -related changes and modifications shouldn't and won't affect business rules
 - Maintain business rules: any changes to business rules won't and shouldn't affect any underlying technical implementations.
 
-<div style="display: flex; gap: 1rem; align-items: center;">
-  <img src="/images/blog/2023-06-02-17-48-15.png" alt="Clean architecture diagram" style="flex: 1; min-width: 0;" />
-  <img src="/images/blog/1NfFzI7Z-E3ypn8ahESbDzw.png" alt="Hexagonal architecture diagram" style="flex: 1; min-width: 0;" />
-</div>
+![My experience with Domain-Driven Design part 1: naming - Janmeppe.com 👋](/images/blog/2023-06-02-17-48-15.png)
+
+![Medium](/images/blog/1NfFzI7Z-E3ypn8ahESbDzw.png)
+
+In my experience, agents perform best in this type of environment, as it scopes the area of change very effectively.
+
+## Conclusion
+
+So where does that leave us engineers? Right where we started. Skills and MCPs make it easier than ever for someone who isn't an engineer to tell an agent what to do - and that's a good thing. But the knowledge that makes a system worth building still has to come from somewhere: from the people who live in the domain, and from the ones who can translate it into boundaries an agent can safely work within.
+
+That translation is the craft. Deciding where the business rules end & the technical details begin, what an agent can change freely and what it can't, is the same job the architects & engineers were doing on ServiceNow projects, and the same one the old _engigneors_ did next to their generals. Agents can write more and more of the code on either side of that line. Drawing the line, and keeping it where it belongs, is still ours.
+
+The point of this article was to highlight the value of intelligent code architecture, harness configuration and of course agentic coding to produce the most maintainable and extensible code possible. Providing your agents with as accurate context possible, whether technical (via your software structure) or domain (via MCPs, tickets, skills, and overall conversations) is the key to driving upwards the quality of your code.
