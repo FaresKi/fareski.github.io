@@ -40,13 +40,13 @@ Knowledge was historically linked to time, experience & environment:
 - We absorbed new concepts through practice, or from the mistakes we inevitably make
 - We discovered because of the problems we faced, and because of the surrounding circumstances.
 
-With the advent of the internet, and most recently LLMs, information has been extremely commodified. That doesn't mean knowledge & intelligence have been too - it simply means that information is the next frontier for constant improvement. The more you know, the more the system knows. The more the system knows, the more the output is accurate.
+With the advent of the internet, and most recently LLMs, generic information has been extremely commodified. That doesn't mean knowledge & intelligence have been too - it simply means that your own domain context is now what's scarce, and the next frontier for constant improvement. The more you know, the more the system knows. The more the system knows, the more the output is accurate.
 
 ## How can we optimize domain expertise for accurate output
 
-Since 2023, LLMs are no longer the single input layer for interacting. We've invented context management, and extended model capabilities with deterministic features (memory and tools).
+Since 2023, we no longer just type prompts into a bare model. We've invented context management, and extended model capabilities with deterministic features (memory and tools).
 
-But we considered that the evolution from model to agent wasn't sufficient. Harnesses extended those capabilities with even more information:
+But going from model to agent wasn't enough. Harnesses extended those capabilities with even more information:
 
 - MCPs/Tools: new reliable sources of real-time data for agents to use and handle in relevant problems, and more specifically integrations to domain-specific apps & software.
 - Skills: New defined capabilities in layman terms - you don't need to be an engineer to tell your agent to behave in a certain way or proceed with specific tasks. You just need to describe your skillset to it.
@@ -56,7 +56,7 @@ On the other side, prominent software architectures have always made sure to des
 Domain driven systems, or hexagonal architectures make sure to create boundaries, between those 2 spaces (technical & business/functional), and essentially act as a mechanism that allows agents to act in different places:
 
 - Technical optimizations: DBs, I/Os, caching...etc -related changes and modifications shouldn't and won't affect business rules
-- Maintain business rules: any changes to business rules won't and shouldn't affect any underlying technical implementations.
+- Maintain business rules: changes to business rules shouldn't force a rewrite of the underlying technical implementation.
 
 ![Concentric-circle architecture diagram with entities at the center, surrounded by use cases, then controllers, gateways and presenters, then external interfaces such as the web, UI, database and devices; arrows point inward](/images/blog/2023-06-02-17-48-15.png)
 
