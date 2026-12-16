@@ -10,7 +10,7 @@ tags:
   - agentic coding
   - codex
   - claude
-draft: true
+draft: false
 comments: true
 ---
 
