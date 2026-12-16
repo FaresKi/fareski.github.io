@@ -58,5 +58,7 @@ Domain driven systems, or hexagonal architectures make sure to create boundaries
 - Technical optimizations: DBs, I/Os, caching...etc -related changes and modifications shouldn't and won't affect business rules
 - Maintain business rules: any changes to business rules won't and shouldn't affect any underlying technical implementations.
 
-![My experience with Domain-Driven Design part 1: naming - Janmeppe.com 👋](/images/blog/2023-06-02-17-48-15.png)
-![Medium](/images/blog/1NfFzI7Z-E3ypn8ahESbDzw.png)
+<div style="display: flex; gap: 1rem; align-items: center;">
+  <img src="/images/blog/2023-06-02-17-48-15.png" alt="Clean architecture diagram" style="flex: 1; min-width: 0;" />
+  <img src="/images/blog/1NfFzI7Z-E3ypn8ahESbDzw.png" alt="Hexagonal architecture diagram" style="flex: 1; min-width: 0;" />
+</div>
