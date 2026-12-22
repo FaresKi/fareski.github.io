@@ -33,10 +33,15 @@ One command-line tool, `sbf`, with one sub-command group per phase:
 | 6 | Q6 | `sbf fuse` | Combines evidence and ranks candidates (restricted) |
 | 7 | | `sbf report`, `sbf run-all` | Writes the public report; rebuilds everything offline |
 
-```text
-catalog ─► ingest ─► georef ─► features ─► detect ─► blind-test ─► fuse ─► report
-                        modern stack ─────────▲          ▲
-                        docs ─► spatial prior ───────────┘ (restricted from here)
+```mermaid
+flowchart LR
+  accTitle: The seven pipeline phases
+  accDescr: Catalogue, ingest, georeferencing and detection run in order, ending in a blind test. Fusion also takes a spatial prior from document mining, and is restricted. The report comes last.
+  catalog["catalog<br/>Q1"] --> ingest["ingest<br/>Q2"] --> georef["georef<br/>Q3"] --> detect["features + detect<br/>Q4, blind test"] --> fuse["fuse<br/>Q6, restricted"] --> report["report"]
+  ingest -. modern stack .-> detect
+  docs["docs: spatial prior<br/>Q5"] --> fuse
+  classDef restricted stroke-dasharray: 5 4
+  class fuse restricted
 ```
 
 Each phase is its own Python package under `src/sbf/`, and each exposes a Typer app that the top-level CLI mounts. Adding a phase touches no shared file, which matters later when I explain how it was built.

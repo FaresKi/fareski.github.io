@@ -84,6 +84,22 @@ The people affected by this topic, and the authorities and partners who'd verify
 
 The app is a small core shell plus **modules**. Everything user-visible is a module, including the built-in ones; the core doesn't know about any specific detector, layer or panel.
 
+```mermaid
+flowchart LR
+  accTitle: How the viewer is put together
+  accDescr: Providers adapt pipeline artefacts to typed API resources. Safety middleware sits in front of the API. The frontend shell loads modules through a registry and talks to the API.
+  subgraph backend["Backend: FastAPI on 127.0.0.1"]
+    providers["Providers<br/>catalog, georef, scores, docs, candidates*"] --> api["Typed REST + tile endpoints"]
+    safety["Safety middleware<br/>mode, leak filter, no-store"] --> api
+  end
+  subgraph frontend["Frontend: React + TypeScript"]
+    shell["Shell<br/>router, theme, mode"] --> registry["Module registry"] --> modules["Modules<br/>viewer, detector lab, guide, ..."]
+  end
+  api <--> shell
+```
+
+\* Candidate providers are mounted only in restricted mode.
+
 - **Backend providers.** Each family of pipeline artefacts (catalogue, georeferencing, scores, documents, candidates) is a Python provider that adapts it to a few neutral, typed resources: layers, tables, metrics, documents, review queues. The frontend can render any of these generically. Each provider also reports whether its data is ready, and the command to produce it if not, which is what feeds those honest empty states.
 - **Frontend modules.** A module is a folder with a manifest declaring its routes, panels, layers, map tools, commands, glossary terms and strings. Modules must not import each other. They talk through a typed event bus and a shared selection store, which is also what links views.
 - **Content is data.** The glossary, Guide story steps, detector descriptions and translations are YAML, Markdown and JSON files. Editing the story needs no code.
