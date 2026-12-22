@@ -1,13 +1,14 @@
 ---
-title: "Sahara Burial Finder, part 1: an experiment that is allowed to fail"
-description: "A solo research project that asks whether old spy-satellite film, modern radar and AI can spot disturbed ground at former nuclear test sites, and what honest results look like when the answer might be no."
+title: 'Sahara Burial Finder, part 1: an experiment that is allowed to fail'
+description: A solo research project that asks whether old spy-satellite film, modern radar and AI can spot disturbed ground at former nuclear test sites, and what honest results look like when the answer might be no.
 pubDate: 2026-12-22
+updatedDate: ''
 tags:
   - sahara burial finder
   - remote sensing
   - machine learning
   - research software
-draft: true
+draft: false
 comments: true
 ---
 
