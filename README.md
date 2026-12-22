@@ -29,6 +29,25 @@ draft: true   # visible in dev only
 
 Files starting with `_` are ignored.
 
+## Diagrams
+
+Write a [Mermaid](https://mermaid.js.org) diagram as a fenced code block:
+
+````md
+```mermaid
+flowchart LR
+  accTitle: Short title for screen readers
+  accDescr: One sentence describing what the diagram shows.
+  A[Write] --> B[Build] --> C[Publish]
+```
+````
+
+It is drawn in the browser by `src/components/Mermaid.astro`, using the site's own colours, so it follows the
+light/dark setting and redraws when that changes. The mermaid library is only downloaded on posts that contain a
+diagram, is served from the site itself (no CDN), and nothing leaves the page. If a diagram has a syntax error, or
+JavaScript is off, the reader sees its source as a normal code block, so check a new diagram in `npm run dev`.
+`accTitle` / `accDescr` become the diagram's accessible name and description; please add them.
+
 ## Write from the browser (CMS)
 
 [Sveltia CMS](https://sveltiacms.app) runs at `/admin` (config in `public/admin/config.yml`).

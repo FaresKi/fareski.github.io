@@ -2,6 +2,7 @@
 import { render } from "astro:content";
 import Base from "@/layouts/Base.astro";
 import Comments from "@/components/Comments.astro";
+import Mermaid from "@/components/Mermaid.astro";
 import { getPosts, formatDate, readingTime, tagSlug, type Post } from "@/lib/posts";
 
 export async function getStaticPaths() {
@@ -44,6 +45,7 @@ const { tags } = post.data;
     <div class="prose-site">
       <Content />
     </div>
+    <Mermaid />
 
     {
       tags.length > 0 && (

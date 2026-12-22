@@ -1,0 +1,103 @@
+---
+// Draws ```mermaid fences in the browser.
+//
+// - astro.config.mjs leaves those fences out of Shiki, so they arrive as <pre><code class="language-mermaid">.
+// - The mermaid library is only downloaded on pages that contain a diagram.
+// - Colours come from the site's CSS variables, so diagrams follow the light/dark setting
+//   and redraw when it changes.
+// - If a diagram fails to parse, its source stays visible as a normal code block.
+---
+
+<script>
+  const FENCE = "pre > code.language-mermaid";
+  const DRAWN = "figure.mermaid-diagram";
+
+  let seq = 0;
+  let listening = false;
+
+  const css = (name: string) =>
+    getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+  async function draw() {
+    const nodes = document.querySelectorAll<HTMLElement>(`${FENCE}, ${DRAWN}`);
+    if (nodes.length === 0) return;
+
+    const { default: mermaid } = await import("mermaid");
+    const ink = css("--ink");
+    const muted = css("--muted");
+    const paper = css("--paper");
+    const code = css("--code-bg");
+    const rule = css("--rule");
+    const link = css("--link");
+
+    // Initialised on every pass because the palette can change between passes.
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: "strict",
+      theme: "base",
+      fontFamily: getComputedStyle(document.body).fontFamily,
+      themeVariables: {
+        background: paper,
+        textColor: ink,
+        primaryColor: code,
+        primaryTextColor: ink,
+        primaryBorderColor: muted,
+        secondaryColor: code,
+        secondaryTextColor: ink,
+        secondaryBorderColor: muted,
+        tertiaryColor: paper,
+        tertiaryTextColor: ink,
+        tertiaryBorderColor: rule,
+        lineColor: muted,
+        edgeLabelBackground: paper,
+        clusterBkg: paper,
+        clusterBorder: muted,
+        noteBkgColor: code,
+        noteTextColor: ink,
+        noteBorderColor: muted,
+        actorBkg: code,
+        actorBorder: muted,
+        actorTextColor: ink,
+        actorLineColor: muted,
+        signalColor: ink,
+        signalTextColor: ink,
+        labelBoxBkgColor: code,
+        labelBoxBorderColor: muted,
+        labelTextColor: ink,
+        loopTextColor: ink,
+        activationBkgColor: code,
+        activationBorderColor: link,
+      },
+    });
+
+    for (const node of nodes) {
+      // A fence is the <code> inside its <pre>; an already-drawn diagram keeps its source on the figure.
+      const isFence = node.tagName === "CODE";
+      const source = isFence ? (node.textContent ?? "") : (node.dataset.source ?? "");
+      const target = isFence ? node.parentElement : node;
+      if (!target) continue;
+      try {
+        await mermaid.parse(source);
+        const { svg } = await mermaid.render(`mermaid-${seq++}`, source);
+        const figure = document.createElement("figure");
+        figure.className = "mermaid-diagram";
+        figure.dataset.source = source;
+        figure.innerHTML = svg;
+        target.replaceWith(figure);
+      } catch (error) {
+        const reason = error instanceof Error ? error.message : String((error as { str?: string })?.str ?? error);
+        console.error(`Mermaid diagram could not be drawn; leaving its source visible. ${reason}`);
+      }
+    }
+  }
+
+  document.addEventListener("astro:page-load", () => {
+    void draw();
+    if (!listening) {
+      listening = true;
+      window
+        .matchMedia("(prefers-color-scheme: dark)")
+        .addEventListener("change", () => void draw());
+    }
+  });
+</script>
