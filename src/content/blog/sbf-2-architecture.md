@@ -1,13 +1,14 @@
 ---
-title: "Sahara Burial Finder, part 2: contracts first, then everything else"
+title: 'Sahara Burial Finder, part 2: contracts first, then everything else'
 description: "The architecture of a research pipeline built to be wrong safely: shared contracts, a blind-test harness detectors can't cheat on, provenance on every raster, and what broke the first time it met real data."
 pubDate: 2026-12-22
+updatedDate: ''
 tags:
   - sahara burial finder
   - architecture
   - python
   - research software
-draft: true
+draft: false
 comments: true
 ---
 
