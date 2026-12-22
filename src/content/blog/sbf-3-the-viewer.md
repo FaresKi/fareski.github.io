@@ -1,14 +1,15 @@
 ---
 title: "Sahara Burial Finder, part 3: a viewer that's hard to misread"
-description: "How I designed the local web app for a sensitive research project: safety as a feature, honest empty states, a design system with tokens, and an extension model where adding a detector needs no UI code."
+description: 'How I designed the local web app for a sensitive research project: safety as a feature, honest empty states, a design system with tokens, and an extension model where adding a detector needs no UI code.'
 pubDate: 2026-12-22
+updatedDate: ''
 tags:
   - sahara burial finder
   - design
   - react
   - accessibility
   - research software
-draft: true
+draft: false
 comments: true
 ---
 
