@@ -9,6 +9,9 @@ export default defineConfig({
   integrations: [mdx(), sitemap()],
   prefetch: { prefetchAll: true },
   markdown: {
+    // ```mermaid fences are left as plain <pre> blocks and drawn in the browser
+    // by src/components/Mermaid.astro. Keep `math` excluded (Astro's default).
+    syntaxHighlight: { type: "shiki", excludeLangs: ["mermaid", "math"] },
     shikiConfig: {
       themes: { light: "github-light", dark: "github-dark-dimmed" },
       wrap: false,

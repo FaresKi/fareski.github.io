@@ -119,6 +119,16 @@
   content: none;
 }
 
+/* Mermaid diagrams (src/components/Mermaid.astro). Until the script has run, or if it fails,
+   the fence is just a code block showing the diagram source. */
+.mermaid-diagram {
+  @apply my-8 flex justify-center overflow-x-auto;
+}
+.mermaid-diagram svg {
+  max-width: 100%;
+  height: auto;
+}
+
 /* Shiki dual themes: token colours follow the system; background stays neutral. */
 .astro-code {
   background-color: var(--code-bg) !important;
